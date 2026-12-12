@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7ed">
+<title>FLAVORA — Food That Moves You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap');
+:root{--orange:#f15a24;--red:#a9271d;--cream:#fff7ed;--ink:#241b18;--yellow:#ffc857;--muted:#806e65;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:50;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,247,237,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(36,27,24,.06)}
+.logo{font-weight:900;font-size:1.55rem;letter-spacing:-1.5px}.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:30px;font-size:.88rem;font-weight:700}.navlinks a{transition:.25s}.navlinks a:hover{color:var(--orange)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.cart-btn,.menu-toggle{background:var(--ink);color:white;padding:12px 18px;border-radius:30px;font-weight:700;transition:.25s}
+.cart-btn:hover{background:var(--orange);transform:translateY(-2px)}
+.cart-count{background:var(--yellow);color:var(--ink);padding:2px 7px;border-radius:20px;margin-left:5px;font-size:.75rem}
+.menu-toggle{display:none;padding:10px 13px}
+.hero{min-height:780px;padding:145px 7% 90px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:#ffe0bd;right:-100px;top:95px;z-index:-2;filter:blur(2px)}
+.hero-copy{max-width:600px;animation:slideUp .9s both}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:#ffe4d1;color:var(--red);padding:9px 15px;border-radius:30px;font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 5px #f15a2422}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(3.5rem,7vw,6.5rem);line-height:.98;letter-spacing:-4px;margin:24px 0}
+h1 em{color:var(--orange);font-style:normal;position:relative}
+.hero-copy p{font-size:1.05rem;line-height:1.8;color:var(--muted);max-width:490px}
+.hero-buttons{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.primary-btn,.outline-btn{padding:16px 25px;border-radius:40px;font-weight:800;transition:.3s}
+.primary-btn{background:var(--orange);color:white;box-shadow:0 12px 25px #f15a2433}
+.primary-btn:hover{transform:translateY(-5px);background:var(--red);box-shadow:0 18px 30px #a9271d33}
+.outline-btn{border:1px solid #d8c7ba;background:transparent}.outline-btn:hover{border-color:var(--orange);color:var(--orange)}
+.hero-note{display:flex;align-items:center;gap:12px;margin-top:38px;color:var(--muted);font-size:.85rem}
+.avatars{display:flex}.avatars span{width:34px;height:34px;border:3px solid var(--cream);border-radius:50%;margin-left:-8px;background:linear-gradient(135deg,#ffc857,#f15a24)}.avatars span:first-child{margin:0;background:linear-gradient(135deg,#d5a17a,#7e4030)}.avatars span:nth-child(2){background:linear-gradient(135deg,#f5c6a5,#a34b32)}.avatars span:nth-child(3){background:linear-gradient(135deg,#e9b9a1,#52342a)}
+.hero-visual{height:530px;position:relative;display:grid;place-items:center;animation:fadeIn 1.2s .2s both}
+.food-orbit{width:min(450px,85vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ffbd5a,#f15a24);display:grid;place-items:center;position:relative;box-shadow:0 35px 80px #c54b2638;animation:float 5s ease-in-out infinite}
+.food-orbit:before{content:"";position:absolute;inset:18px;border:1px dashed #fff9;border-radius:50%;animation:spin 30s linear infinite}
+.hero-food{width:88%;height:88%;object-fit:cover;border-radius:50%;border:12px solid #fff4;transform:rotate(-9deg);box-shadow:0 20px 45px #662d2633}
+.floating{position:absolute;background:white;padding:13px 17px;border-radius:16px;box-shadow:0 15px 35px #57332220;font-weight:800;animation:float 4s ease-in-out infinite}
+.floating small{display:block;color:var(--muted);font-size:.68rem;font-weight:600}
+.float-one{top:40px;left:0;transform:rotate(-7deg)}.float-two{bottom:42px;right:-5px;animation-delay:1s;transform:rotate(5deg)}
+.spark{position:absolute;color:var(--yellow);font-size:2rem;animation:twinkle 2s infinite alternate}.s1{top:15%;right:10%}.s2{bottom:12%;left:5%;animation-delay:.7s}.s3{top:48%;left:-4%;animation-delay:1.1s}
+.ticker{background:var(--orange);color:white;overflow:hidden;white-space:nowrap;padding:17px 0;transform:rotate(-1deg) scale(1.02)}
+.ticker-track{display:inline-flex;gap:35px;animation:marquee 25s linear infinite;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.ticker span{font-size:1.1rem}.ticker b{color:var(--yellow)}
+.section{padding:105px 7%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:42px}
+.kicker{color:var(--orange);font-size:.75rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.section h2{font-size:clamp(2.5rem,4.5vw,4.2rem);line-height:1.05;letter-spacing:-2px;margin-top:12px}
+.section-head p{color:var(--muted);max-width:350px;line-height:1.7}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter{padding:11px 19px;border:1px solid #e8d9cd;border-radius:30px;background:transparent;font-weight:700;color:var(--muted);transition:.25s}
+.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food-card{background:white;border-radius:24px;padding:14px;box-shadow:0 12px 35px #5733220b;transition:.35s;position:relative;overflow:hidden}
+.food-card:hover{transform:translateY(-9px) rotate(-.5deg);box-shadow:0 22px 45px #57332218}
+.food-img-wrap{height:220px;border-radius:17px;overflow:hidden;position:relative;background:#f5e3d4}
+.food-img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.food-card:hover .food-img{transform:scale(1.09) rotate(2deg)}
+.tag{position:absolute;top:13px;left:13px;background:var(--yellow);padding:7px 11px;border-radius:20px;font-size:.68rem;font-weight:900}
+.food-info{padding:18px 8px 8px}
+.food-title{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.food-title h3{font-size:1.35rem}.price{color:var(--orange);font-weight:900;font-size:1.1rem}
+.food-info p{font-size:.85rem;color:var(--muted);line-height:1.6;margin:9px 0 17px}
+.add-btn{width:100%;background:#fff0e6;color:var(--red);padding:12px;border-radius:13px;font-weight:900;transition:.25s}
+.add-btn:hover{background:var(--orange);color:white}
+.promo{margin:30px 7% 90px;border-radius:35px;background:var(--ink);color:white;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:390px}
+.promo-copy{padding:65px;align-self:center}.promo-copy .kicker{color:var(--yellow)}
+.promo h2{font-size:clamp(2.4rem,4vw,4rem);line-height:1.05;margin:15px 0}
+.promo p{color:#d6c4b9;line-height:1.8;margin-bottom:25px}
+.promo-visual{position:relative;min-height:350px;background:radial-gradient(circle at 55% 50%,#f15a24,#6f231d 65%,#241b18 66%);display:grid;place-items:center;overflow:hidden}
+.promo-visual img{width:76%;height:76%;object-fit:cover;border-radius:50%;border:10px solid #ffffff24;box-shadow:0 25px 55px #0006;transform:rotate(8deg);animation:float 5s infinite}
+.promo-visual:after{content:"";position:absolute;width:110%;height:110%;border:1px dashed #ffffff55;border-radius:50%;animation:spin 35s linear infinite}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story-pic{height:520px;border-radius:30px;overflow:hidden;position:relative}
+.story-pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.story-pic:hover img{transform:scale(1.07)}
+.story-stamp{position:absolute;right:20px;bottom:20px;background:var(--yellow);border-radius:50%;width:115px;height:115px;display:grid;place-items:center;text-align:center;font-weight:900;transform:rotate(12deg);line-height:1.15}
+.story-copy p{color:var(--muted);line-height:1.9;margin:22px 0}
+.stats{display:flex;gap:35px;margin-top:30px;flex-wrap:wrap}.stat strong{display:block;font-family:'Playfair Display';font-size:2.3rem;color:var(--orange)}.stat span{font-size:.78rem;color:var(--muted);font-weight:700}
+.reviews{background:#f9e8d9}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:white;border-radius:22px;padding:28px;transition:.3s}.review:hover{transform:translateY(-6px)}
+.stars{color:#f5a623;letter-spacing:3px}.review p{line-height:1.8;color:var(--muted);margin:17px 0}.review strong{font-size:.9rem}
+.cta{margin:95px 7%;padding:65px 7%;border-radius:32px;background:var(--orange);color:white;text-align:center;position:relative;overflow:hidden}
+.cta:before,.cta:after{content:"✦";position:absolute;font-size:8rem;color:#ffffff18}.cta:before{left:5%;top:-30px}.cta:after{right:5%;bottom:-60px}
+.cta h2{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05}.cta p{margin:16px auto 25px;max-width:500px;color:#ffe6d7;line-height:1.7}
+.cta .primary-btn{background:var(--ink);box-shadow:none}.cta .primary-btn:hover{background:white;color:var(--ink)}
+footer{padding:45px 7%;background:var(--ink);color:white;display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}
+footer p{color:#b9a79c;font-size:.85rem}.socials{display:flex;gap:18px;color:#f7c48d;font-weight:700;font-size:.85rem}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:translateY(0)}
+.cart-panel{position:fixed;inset:0 0 0 auto;width:min(410px,100%);background:white;z-index:100;padding:28px;box-shadow:-20px 0 60px #241b1822;transform:translateX(110%);transition:.4s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}.cart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.cart-top h3{font-size:1.8rem}
+.close-cart{background:#f8eee6;width:38px;height:38px;border-radius:50%;font-size:1.3rem}
+.cart-items{overflow:auto;flex:1}.cart-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid #eee}.cart-item img{width:75px;height:75px;object-fit:cover;border-radius:13px}.cart-item h4{font-size:.92rem}.cart-item p{color:var(--orange);font-weight:800;margin-top:7px}.remove{background:none;color:#9b8174;font-size:.78rem;margin-top:5px;text-decoration:underline}
+.cart-bottom{border-top:1px solid #eee;padding-top:20px}.total{display:flex;justify-content:space-between;font-weight:900;font-size:1.2rem;margin-bottom:15px}.checkout{width:100%;background:var(--orange);color:white;padding:15px;border-radius:14px;font-weight:900}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:var(--ink);color:white;padding:14px 22px;border-radius:30px;z-index:150;transition:.35s;box-shadow:0 10px 30px #0003}.toast.show{transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#1c100b66;z-index:90;opacity:0;pointer-events:none;transition:.3s}.overlay.show{opacity:1;pointer-events:auto}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -15px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+@keyframes twinkle{from{opacity:.4;scale:.7;rotate:-15deg}to{opacity:1;scale:1.2;rotate:15deg}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:900px){.navlinks{gap:16px}.hero{grid-template-columns:1fr;padding-top:130px;text-align:center}.hero-copy{margin:auto}.hero-copy p{margin:auto}.hero-buttons,.hero-note{justify-content:center}.hero-visual{height:450px}.food-grid{grid-template-columns:repeat(2,1fr)}.story{gap:35px}.promo-copy{padding:40px}}
+@media(max-width:650px){.nav{padding:14px 5%}.navlinks{display:none;position:absolute;top:70px;left:5%;right:5%;padding:22px;background:white;border-radius:18px;box-shadow:0 15px 35px #0002;flex-direction:column}.navlinks.open{display:flex}.menu-toggle{display:block}.cart-btn{padding:10px 13px}.hero{padding:120px 5% 55px;min-height:auto}.hero:before{width:400px;height:400px;right:-200px;top:350px}h1{font-size:3.65rem;letter-spacing:-2px}.hero-visual{height:370px}.food-orbit{width:310px}.floating{font-size:.8rem;padding:10px 12px}.float-one{left:-3px}.float-two{right:-4px}.section{padding:75px 5%}.section-head{display:block}.section-head p{margin-top:15px}.food-grid{grid-template-columns:1fr;gap:17px}.food-img-wrap{height:235px}.promo{margin:10px 5% 70px;grid-template-columns:1fr}.promo-copy{padding:38px 28px}.promo-visual{min-height:290px}.story{grid-template-columns:1fr}.story-pic{height:370px}.review-grid{grid-template-columns:1fr}.cta{margin:70px 5%;padding:55px 7%}footer{padding:35px 5%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home">FLA<span>V</span>ORA.</a>
+  <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a></nav>
+  <div class="nav-actions"><button class="cart-btn" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> Fresh. Bold. Unforgettable.</div>
+    <h1>Good food.<br><em>Great mood.</em></h1>
+    <p>Big flavours, fresh ingredients, and a little bit of magic in every bite. Your next favourite meal is waiting.</p>
+    <div class="hero-buttons"><a class="primary-btn" href="#menu">Explore Menu ↗</a><a class="outline-btn" href="#story">Our story</a></div>
+    <div class="hero-note"><div class="avatars"><span></span><span></span><span></span></div><span><b>4.9/5</b> loved by food lovers</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="food-orbit"><img class="hero-food" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="Freshly baked pizza" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85'"></div>
+    <div class="floating float-one">🔥 Fan favourite<small>Made fresh every day</small></div>
+    <div class="floating float-two">★ 4.9 <small>Customer rating</small></div>
+    <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track"><span>MADE WITH LOVE</span><b>✦</b><span>FRESH INGREDIENTS</span><b>✦</b><span>BIG FLAVOURS</span><b>✦</b><span>GOOD TIMES</span><b>✦</b><span>MADE WITH LOVE</span><b>✦</b><span>FRESH INGREDIENTS</span><b>✦</b><span>BIG FLAVOURS</span><b>✦</b><span>GOOD TIMES</span><b>✦</b></div></div>
+
+<section class="section" id="menu">
+  <div class="section-head reveal"><div><div class="kicker">A little taste of happiness</div><h2>Made to make<br>you hungry.</h2></div><p>From our kitchen to your table — discover the dishes everyone keeps coming back for.</p></div>
+  <div class="filters reveal" id="filters"><button class="filter active" data-filter="all">All dishes</button><button class="filter" data-filter="pizza">Pizza</button><button class="filter" data-filter="burger">Burgers</button><button class="filter" data-filter="pasta">Pasta</button><button class="filter" data-filter="dessert">Desserts</button></div>
+  <div class="food-grid" id="foodGrid">
+    <article class="food-card reveal" data-category="pizza" data-id="1" data-name="The Big Cheese" data-price="14"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="Cheese pizza"><span class="tag">BEST SELLER</span></div><div class="food-info"><div class="food-title"><h3>The Big Cheese</h3><span class="price">$14</span></div><p>Stone-baked crust, rich tomato, mozzarella and fresh basil.</p><button class="add-btn">+ Add to cart</button></div></article>
+    <article class="food-card reveal" data-category="burger" data-id="2" data-name="Smash & Sizzle" data-price="16"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85" alt="Juicy burger"><span class="tag">CHEF'S PICK</span></div><div class="food-info"><div class="food-title"><h3>Smash & Sizzle</h3><span class="price">$16</span></div><p>Double smashed patty, cheddar, crisp lettuce and house sauce.</p><button class="add-btn">+ Add to cart</button></div></article>
+    <article class="food-card reveal" data-category="pasta" data-id="3" data-name="Creamy Dream" data-price="13"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Creamy pasta"></div><div class="food-info"><div class="food-title"><h3>Creamy Dream</h3><span class="price">$13</span></div><p>Silky parmesan cream, herbs and a generous sprinkle of love.</p><button class="add-btn">+ Add to cart</button></div></article>
+    <article class="food-card reveal" data-category="pizza" data-id="4" data-name="Spicy Italiano" data-price="15"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85" alt="Italian pizza"></div><div class="food-info"><div class="food-title"><h3>Spicy Italiano</h3><span class="price">$15</span></div><p>Chilli honey, spicy salami, mozzarella and a crispy edge.</p><button class="add-btn">+ Add to cart</button></div></article>
+    <article class="food-card reveal" data-category="dessert" data-id="5" data-name="Choco Cloud" data-price="8"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" alt="Chocolate dessert"><span class="tag">SWEET HIT</span></div><div class="food-info"><div class="food-title"><h3>Choco Cloud</h3><span class="price">$8</span></div><p>Chocolate indulgence with creamy layers and a soft centre.</p><button class="add-btn">+ Add to cart</button></div></article>
+    <article class="food-card reveal" data-category="burger" data-id="6" data-name="Crispy Club" data-price="12"><div class="food-img-wrap"><img class="food-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85" alt="Crispy burger"></div><div class="food-info"><div class="food-title"><h3>Crispy Club</h3><span class="price">$12</span></div><p>Golden crispy chicken, crunchy slaw and tangy signature sauce.</p><button class="add-btn">+ Add to cart</button></div></article>
+  </div>
+</section>
+
+<section class="promo reveal">
+  <div class="promo-copy"><div class="kicker">The flavour deal</div><h2>Make room<br>for one more slice.</h2><p>Good things are better when shared. Bring your favourite people and enjoy our special combo offer.</p><a class="primary-btn" href="#menu">Find your favourite ↗</a></div>
+  <div class="promo-visual"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85" alt="Delicious food platter"></div>
+</section>
+
+<section class="section story" id="story">
+  <div class="story-pic reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85" alt="Warm restaurant interior"><div class="story-stamp">GOOD<br>FOOD<br>GOOD<br>PEOPLE</div></div>
+  <div class="story-copy reveal"><div class="kicker">More than just a meal</div><h2>Our secret?<br>We put heart<br>on every plate.</h2><p>At Flavora, we believe food brings people together. We make familiar favourites with fresh ingredients, playful ideas and a whole lot of passion.</p><p>Come hungry, leave happy — that's our promise.</p><div class="stats"><div class="stat"><strong>12k+</strong><span>Happy guests</span></div><div class="stat"><strong>30+</strong><span>Fresh creations</span></div><div class="stat"><strong>5★</strong><span>Big smiles</span></div></div></div>
+</section>
+
+<section class="section reviews" id="reviews"><div class="section-head reveal"><div><div class="kicker">Don't just take our word</div><h2>Love at first bite.</h2></div><p>Good food makes memories. Here's what our guests are saying.</p></div>
+  <div class="review-grid"><article class="review reveal"><div class="stars">★★★★★</div><p>“The pizza was unreal. Perfect crust, fresh toppings and such a fun atmosphere. Already planning my next visit!”</p><strong>— Mia R.</strong></article><article class="review reveal"><div class="stars">★★★★★</div><p>“One of those places where everything feels thoughtful. The burger was amazing and the staff were lovely.”</p><strong>— Daniel K.</strong></article><article class="review reveal"><div class="stars">★★★★★</div><p>“Came for dessert, stayed for dinner. The flavours are so good and the whole experience feels special.”</p><strong>— Sara M.</strong></article></div>
+</section>
+
+<section class="cta reveal"><div class="kicker" style="color:#ffe0a6">Your table is waiting</div><h2>Hungry yet?</h2><p>Bring your appetite. We'll bring the flavour. Let's make your next meal a good one.</p><a href="#menu" class="primary-btn">Explore the menu ↗</a></section>
+</main>
+<footer><a class="logo" href="#home">FLA<span>V</span>ORA.</a><p>© 2026 Flavora Restaurant. Made with flavour & love.</p><div class="socials"><a href="#home">Instagram</a><a href="#home">TikTok</a><a href="#home">Contact</a></div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-panel" id="cartPanel"><div class="cart-top"><h3>Your cart 🛒</h3><button class="close-cart" id="closeCart">×</button></div><div class="cart-items" id="cartItems"><p style="color:#806e65">Your cart is waiting for something delicious.</p></div><div class="cart-bottom"><div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="checkout" id="checkout">Continue (demo)</button></div></aside>
+<div class="toast" id="toast">Added to your cart!</div>
+
+<script>
+const cart = [];
+const $ = (s,root=document) => root.querySelector(s);
+const $$ = (s,root=document) => [...root.querySelectorAll(s)];
+const cartPanel=$('#cartPanel'),overlay=$('#overlay');
+function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function renderCart(){
+  $('#cartCount').textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+  $('#cartTotal').textContent='$'+cart.reduce((sum,item)=>sum+item.price*item.qty,0).toFixed(2);
+  $('#cartItems').innerHTML=cart.length?cart.map(item=>`<div class="cart-item"><img src="${item.img}" alt=""><div><h4>${item.name} × ${item.qty}</h4><p>$${(item.price*item.qty).toFixed(2)}</p><button class="remove" data-remove="${item.id}">Remove</button></div></div>`).join(''):'<p style="color:#806e65">Your cart is waiting for something delicious.</p>';
+}
+function openCart(){cartPanel.classList.add('open');overlay.classList.add('show')}
+function closeCart(){cartPanel.classList.remove('open');overlay.classList.remove('show')}
+$('#openCart').addEventListener('click',openCart);$('#closeCart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
+$('#foodGrid').addEventListener('click',e=>{
+ const btn=e.target.closest('.add-btn');if(!btn)return;
+ const card=btn.closest('.food-card'),id=card.dataset.id;
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id,name:card.dataset.name,price:Number(card.dataset.price),qty:1,img:$('.food-img',card).src});
+ renderCart();toast(card.dataset.name+' added to your cart!');
+});
+$('#cartItems').addEventListener('click',e=>{
+ const id=e.target.dataset.remove;if(!id)return;
+ const index=cart.findIndex(x=>x.id===id checkout — connect a real ordering service to accept orders.':'Your cart is empty!'));
+$('#filters').addEventListener('click',e=>{
+ const btn=e.target.closest('.filter');if(!btn)return;
+ $$('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ $$('.food-card').forEach(card=>{card.style.display=btn.dataset.filter==='all'||card.dataset.filter===btn.dataset.filter?'':'none'});
+});
+$('#menuToggle').addEventListener('click',()=>$('#navlinks').classList.toggle('open'));
+$$('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
